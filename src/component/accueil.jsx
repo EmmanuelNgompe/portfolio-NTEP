@@ -4,15 +4,17 @@ import { useLanguage } from '../i18n/LanguageContext';
 import HeroBackground from './HeroBackground';
 
 const HOME_CONTENT = {
-    title: 'Hey, I\'m Emmanuel NGOMPE but you can call me Godson',
-    subtitle: 'I\'m a web Develloper fullstack. UX/UI designer interface',
-    navigationLabel: 'Liens vers mes projets et contacts',
+    title: "Hey, I'm NGOMPE Emmanuel, student in software engineering IGL3",
+    subtitle: 'Analyst, conceptor and programmer, i\'m a full-stack app developer. I design and develop application that works.',
+    navigationLabel: 'Links to my projects and contact details',
     links: {
         projects: 'See my projects',
         projectsHref: '/project',
         arrow: ' →',
         about: 'More about me',
         aboutHref: '/about',
+        contact: 'Contact me',
+        contactHref: '/about#contacts',
         cv: 'Mon CV',
         cvHref: '/cv-emmanuel-ngompe.pdf',
     },
@@ -31,19 +33,13 @@ function Accueil() {
                 <p className="home-hero__subtitle">{t('home.subtitle')}</p>
                 <nav className="home-hero__links" aria-label={t('home.navigationLabel')}>
                     <Link className="home-hero__link" to={HOME_CONTENT.links.projectsHref}>
-                        {t('home.arrow')}
                         {t('home.projects')}
                         <span aria-hidden="true">{t('home.arrow')}</span>
                     </Link>
-                    <a
-                        className="home-hero__link"
-                        href={HOME_CONTENT.links.aboutHref}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        {t('home.about')}
+                    <Link className="home-hero__link" to={HOME_CONTENT.links.contactHref}>
+                        {t('home.contact')}
                         <span aria-hidden="true">{t('home.arrow')}</span>
-                    </a>
+                    </Link>
                     <a className="home-hero__link home-hero__link--cv" href={HOME_CONTENT.links.cvHref}>
                         <svg
                             aria-hidden="true"

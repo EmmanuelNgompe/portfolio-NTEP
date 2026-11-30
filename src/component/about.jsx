@@ -3,12 +3,27 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 const ABOUT_CONTENT = {
     photo: '/emmanuel.jpg',
-    photoAlt: 'Emmanuel, web develloper and designer interface',
+    photoAlt: 'NGOMPE Emmanuel, concepteur - develloppeur d\'application full stack',
     cvHref: '/cv-emmanuel-ngompe.pdf',
     cvLabel: '→ See my CV',
     profileHeading: 'Profil',
-    biography:
-        'Développeur web junior avec quelque mois d’expérience et des projets solo, je suis titulaire d\'un BTS en génie logiciel et actuellement étudiant en IGL3 à ISSAM. Passionnée par la programmation web et les défis techniques, je m\'investis pleinement dans le travail en équipe. Mon expertise inclut le développement web, la gestion de projet et la résolution de problèmes complexes.',
+    biography: [
+  `Bonjour ! Je suis NGOMPE Emmanuel.`,
+
+  `J'aime construire des choses. Pas juste coder pour coder, mais décortiquer un besoin, un problème, une situation réelle, et imaginer la solution qui va avec. C'est là que je suis le plus à l'aise : quand j'étudie, je réfléchis, je modélise, et que petit à petit, une idée devient un vrai logiciel utile pour quelqu'un.`,
+
+  `Je suis étudiant en génie logiciel, niveau 3. Je crée des solutions logicielles adaptées aux besoins de mes clients. Je suis maniaque sur un point : l'esthétique et l'expérience utilisateur. Pour moi, un bon produit, ce n'est pas seulement un produit qui marche, c'est un produit qui est agréable à utiliser, beau à regarder, et simple à comprendre. C'est ce petit détail qui fait la différence entre un logiciel qu'on subit et un logiciel qu'on aime utiliser.`,
+
+  `Mon parcours a commencé un peu comme un film. Petit, j'admirais les hackers pros à la télé, ceux qui semblaient tout maîtriser. Au lycée, je me suis rendu compte que j'avais une vraie aisance en algo, et tout le monde autour de moi me disait que l'informatique, c'était l'avenir. Ils avaient raison. J'y suis entré par admiration, j'y suis resté par passion.`,
+
+  `Aujourd'hui, je touche à beaucoup de choses : React, Node.js, Spring Boot, SQL, MongoDB, Docker, Figma, PowerAMC... Je suis encore en découverte sur Go, C++, PostgreSQL ou Oracle, mais mon terrain de jeu préféré reste le design et un peu de backend. Le frontend, je l'aime, même si c'est parfois chiant à faire. Mais quand l'interface prend forme et qu'elle est propre, fluide, pixel près, ça vaut le coup.`,
+
+  `Actuellement, je suis en cours et je travaille sur des projets personnels, tout en chassant la moindre tâche qui passe devant moi. Je travaille notamment sur un logiciel de gestion complet, avec comptabilité, trésorerie et suivi de séances. Je ne vais pas trop en dévoiler pour l'instant, mais c'est le genre de projet qui me pousse à donner le meilleur de moi-même : penser comme un utilisateur, construire comme un ingénieur.`,
+
+  `En dehors du code, on me trouve généralement en train de lire, l'actualités manga, l'actualités du monde de la tech , de faire de la musique, de composer au piano, ou tout simplement de visionner des choses qui m'inspirent.`,
+
+  `Originaire de l'Ouest  Cameroun, je vis aujourd'hui à Yaoundé, et je construis pas à pas un parcours prometteur. Bosseur, sérieux et professionnel, c'est comme ça que j'aime travailler : avec le cœur, avec rigueur, et avec l'envie de créer des solutions qui comptent vraiment.`,
+],
     contactsHeading: 'Contacts',
     contactInvitation:
         'Pour une collaboration, un projet ou simplement échanger, contactez-moi.',
@@ -148,11 +163,16 @@ function About() {
                     data-reveal
                 >
                     <h1 id="about-profile-heading">{t('about.profileHeading')}</h1>
-                    <p>{t('about.biography')}</p>
+                    <div>
+                    {t('about.biography', { returnObjects: true }).map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                    ))}
+                    </div>
                 </section>
 
                 <section
                     className="about-contacts"
+                    id="contacts"
                     aria-labelledby="about-contacts-heading"
                     data-reveal
                 >

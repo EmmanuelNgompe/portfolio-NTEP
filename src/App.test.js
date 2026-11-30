@@ -13,6 +13,24 @@ test.each([
   expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
 });
 
+test('renders direct project and contact links on the home page', () => {
+  localStorage.setItem('lang', 'en');
+  window.history.pushState({}, '', '/');
+  render(<App />);
+
+  expect(
+    screen.getByRole('navigation', { name: 'Links to my projects and contact details' })
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /See my experience and projects/ })).toHaveAttribute(
+    'href',
+    '/project'
+  );
+  expect(screen.getByRole('link', { name: /Contact me/ })).toHaveAttribute(
+    'href',
+    '/about#contacts'
+  );
+});
+
 test('shows the loading screen once per session and fades it out', () => {
   sessionStorage.clear();
   jest.useFakeTimers();
@@ -38,7 +56,10 @@ test('renders project cards with secure external links', () => {
   window.history.pushState({}, '', '/project');
   render(<App />);
 
-  expect(screen.getAllByRole('article')).toHaveLength(3);
+  expect(screen.getAllByRole('article')).toHaveLength(4);
+  expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent(
+    'Parcel Management Web Application'
+  );
   const projectLink = screen.getByRole('link', {
     name: /Digital Wedding Invitation/,
   });
