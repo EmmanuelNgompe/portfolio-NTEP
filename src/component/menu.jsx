@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link, NavLink, useHref } from 'react-router-dom';
 import { Languages, Moon, Sun } from 'lucide-react';
 import '../style/menu.css';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -9,17 +9,14 @@ const navigationLinks = [
     { labelKey: 'menu.projects', to: '/project' },
     { labelKey: 'menu.about', to: '/about' },
     { labelKey: 'menu.offers', to: '/offers' },
+    { labelKey: "m'ecrire →", href: 'mailto:emmanuelngompe838@gmail.com' },
 ];
 
 function Menu() {
     const { language, toggleLanguage, t } = useLanguage();
-    const [isOpen, setIsOpen] = useState(false);
     const [theme, setTheme] = useState(() =>
         document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
     );
-    const menuButtonRef = useRef(null);
-    const closeButtonRef = useRef(null);
-    const overlayRef = useRef(null);
     const themeTransitionTimerRef = useRef(null);
 
     function toggleTheme() {
@@ -52,49 +49,6 @@ function Menu() {
         setTheme(nextTheme);
     }
 
-    useEffect(() => {
-        if (!isOpen) return undefined;
-
-        const previousOverflow = document.body.style.overflow;
-        const menuButton = menuButtonRef.current;
-        document.body.style.overflow = 'hidden';
-        closeButtonRef.current?.focus();
-
-        function handleKeyDown(event) {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                setIsOpen(false);
-                return;
-            }
-
-            if (event.key !== 'Tab') return;
-
-            const focusableElements = overlayRef.current?.querySelectorAll(
-                'button:not([disabled]), a[href]'
-            );
-            if (!focusableElements?.length) return;
-
-            const firstElement = focusableElements[0];
-            const lastElement = focusableElements[focusableElements.length - 1];
-
-            if (event.shiftKey && document.activeElement === firstElement) {
-                event.preventDefault();
-                lastElement.focus();
-            } else if (!event.shiftKey && document.activeElement === lastElement) {
-                event.preventDefault();
-                firstElement.focus();
-            }
-        }
-
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('keydown', handleKeyDown);
-            document.body.style.overflow = previousOverflow;
-            menuButton?.focus();
-        };
-    }, [isOpen]);
-
     return (
         <>
             <header className="site-header">
@@ -107,6 +61,36 @@ function Menu() {
                         loading="eager"
                     />
                 </Link>
+                <nav className="site-menu" aria-label={t('menu.mainNavigation')}>
+                    {navigationLinks.map((link) => {
+                        // Si c'est le lien mail, on fait un <a> normal
+                        if (link.href) {
+                            return (
+                                <a
+                                    key="contact-mail"
+                                    href={link.href}
+                                    className="site-menu__link"
+                                >
+                                    {link.labelKey}
+                                </a>
+                            );
+                        }
+
+                        // Sinon, c'est un lien interne, on fait un NavLink
+                        return (
+                            <NavLink
+                                key={link.to}
+                                to={link.to}
+                                end={link.to === '/'}
+                                className={({ isActive }) =>
+                                    `site-menu__link${isActive ? ' site-menu__link--active' : ''}`
+                                }
+                            >
+                                {t(link.labelKey)}
+                            </NavLink>
+                        );
+                    })}
+                </nav>
                 <div className="site-header__actions">
                     <button
                         className="language-toggle"
@@ -130,55 +114,8 @@ function Menu() {
                             <Moon aria-hidden="true" focusable="false" size={20} />
                         )}
                     </button>
-                    <button
-                        ref={menuButtonRef}
-                        className="site-header__toggle"
-                        type="button"
-                        aria-label={t('menu.open')}
-                        aria-expanded={isOpen}
-                        aria-controls="site-menu"
-                        onClick={() => setIsOpen(true)}
-                    >
-                        <span />
-                        <span />
-                    </button>
                 </div>
             </header>
-
-            <div
-                ref={overlayRef}
-                className={`site-menu${isOpen ? ' site-menu--open' : ''}`}
-                id="site-menu"
-                aria-hidden={!isOpen}
-            >
-                <button
-                    ref={closeButtonRef}
-                    className="site-menu__close"
-                    type="button"
-                    aria-label={t('menu.close')}
-                    onClick={() => setIsOpen(false)}
-                    tabIndex={isOpen ? 0 : -1}
-                >
-                    <span />
-                    <span />
-                </button>
-                <nav className="site-menu__navigation" aria-label={t('menu.mainNavigation')}>
-                    {navigationLinks.map(({ labelKey, to }) => (
-                        <NavLink
-                            key={to}
-                            to={to}
-                            end={to === '/'}
-                            tabIndex={isOpen ? 0 : -1}
-                            className={({ isActive }) =>
-                                `site-menu__link${isActive ? ' site-menu__link--active' : ''}`
-                            }
-                            onClick={() => setIsOpen(false)}
-                        >
-                            {t(labelKey)}
-                        </NavLink>
-                    ))}
-                </nav>
-            </div>
         </>
     );
 }

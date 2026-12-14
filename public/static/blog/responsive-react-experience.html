@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Conseils pratiques pour construire une interface React responsive, lisible et accessible sur mobile comme sur ordinateur.">
+    <meta name="theme-color" content="#081225">
+    <title>Créer une expérience web responsive avec React | NTEP</title>
+    <link rel="stylesheet" href="/static/blog/article.css">
+  </head>
+  <body>
+    <div class="article-shell">
+      <a class="article-back" href="/about#blog">← Retour au blog</a>
+      <main class="article-card">
+        <header>
+          <p class="article-eyebrow">Exemple d’article · React</p>
+          <h1>Créer une expérience web responsive avec React</h1>
+          <p class="article-lead">
+            Une interface responsive ne consiste pas seulement à réduire la taille
+            des éléments. Il faut préserver la hiérarchie, les actions importantes
+            et le confort de lecture à chaque largeur d’écran.
+          </p>
+          <div class="article-meta" aria-label="Thèmes de l’article">
+            <span>React</span>
+            <span>Responsive</span>
+            <span>Accessibilité</span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <h2>Partir du contenu et des petits écrans</h2>
+          <p>
+            Commencez par décider ce que la personne doit voir et faire en premier.
+            Sur un téléphone, l’espace est limité : une navigation compacte, des
+            marges adaptées et des boutons assez grands facilitent l’usage.
+          </p>
+          <p>
+            Préférez les mises en page flexibles aux largeurs fixes. Les points de
+            rupture doivent répondre à un besoin réel du contenu, pas à un modèle
+            d’appareil précis.
+          </p>
+          <pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}</code></pre>
+
+          <h2>Garder les composants centrés sur une responsabilité</h2>
+          <p>
+            Dans React, séparer la navigation, une carte et une liste rend le
+            rendu plus facile à relire et à faire évoluer. Gardez les données
+            distinctes du balisage lorsque plusieurs éléments partagent la même
+            structure.
+          </p>
+          <div class="article-callout">
+            Une bonne abstraction simplifie un changement concret. Si elle rend
+            la lecture plus difficile, elle n’est probablement pas nécessaire.
+          </div>
+
+          <h2>Prévoir les états, pas seulement le cas idéal</h2>
+          <ul>
+            <li>Prévoir un état de chargement pour les contenus distants.</li>
+            <li>Afficher un message utile si une liste est vide ou indisponible.</li>
+            <li>Conserver des titres, des boutons et des liens accessibles au clavier.</li>
+            <li>Vérifier que les textes et les images ne débordent pas sur mobile.</li>
+          </ul>
+          <p>
+            Enfin, testez la page sur plusieurs largeurs et avec du contenu plus
+            long que prévu. Les vrais textes révèlent rapidement les limites d’une
+            mise en page trop rigide.
+          </p>
+        </article>
+
+        <footer class="article-footer">
+          <a href="/about#blog">← Découvrir les autres articles</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

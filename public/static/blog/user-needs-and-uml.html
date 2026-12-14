@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Une méthode pratique pour transformer un besoin utilisateur en modèle UML clair avant de développer une application.">
+    <meta name="theme-color" content="#081225">
+    <title>De l’analyse du besoin à la modélisation UML | NTEP</title>
+    <link rel="stylesheet" href="/static/blog/article.css">
+  </head>
+  <body>
+    <div class="article-shell">
+      <a class="article-back" href="/about#blog">← Retour au blog</a>
+      <main class="article-card">
+        <header>
+          <p class="article-eyebrow">Exemple d’article · Analyse & conception</p>
+          <h1>De l’analyse du besoin à la modélisation UML</h1>
+          <p class="article-lead">
+            Avant de choisir une technologie ou d’écrire du code, il faut comprendre
+            le problème. Une modélisation simple aide à transformer une idée floue
+            en étapes concrètes.
+          </p>
+          <div class="article-meta" aria-label="Thèmes de l’article">
+            <span>Analyse</span>
+            <span>UML</span>
+            <span>Conception logicielle</span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <h2>Commencer par les personnes et leurs tâches</h2>
+          <p>
+            Pour une application de suivi de colis, les utilisateurs ne demandent
+            pas seulement « un tableau de bord ». Ils veulent savoir où se trouve
+            un colis, qui en est responsable et quelle action effectuer ensuite.
+            Ces questions révèlent les vrais besoins.
+          </p>
+          <p>Une première formulation utile ressemble à ceci :</p>
+          <div class="article-callout">
+            En tant qu’agent, je veux enregistrer un colis et suivre ses changements
+            de statut afin de répondre rapidement aux demandes des clients.
+          </div>
+
+          <h2>Faire un modèle lisible, pas compliqué</h2>
+          <p>
+            UML fournit plusieurs vues complémentaires. Un diagramme de cas
+            d’utilisation montre les acteurs et leurs actions. Un diagramme de
+            classes aide à clarifier les données, par exemple un colis, un client
+            et un événement de suivi.
+          </p>
+          <div class="article-flow" aria-label="Étapes de conception">
+            <div>Besoin utilisateur</div>
+            <div>Cas d’utilisation</div>
+            <div>Modèle de données</div>
+          </div>
+          <p>
+            Il n’est pas nécessaire de modéliser chaque détail dès le départ.
+            Commencez par le parcours principal, puis ajoutez les exceptions
+            importantes : colis introuvable, remise refusée ou statut invalide.
+          </p>
+
+          <h2>Valider avant de construire</h2>
+          <ol>
+            <li>Décrire le besoin avec des mots que l’utilisateur comprend.</li>
+            <li>Identifier les rôles, les actions et les informations nécessaires.</li>
+            <li>Vérifier que chaque diagramme répond à une question concrète.</li>
+            <li>Faire relire le modèle et corriger les ambiguïtés.</li>
+          </ol>
+          <p>
+            Un bon modèle est un outil de discussion. S’il est trop abstrait pour
+            aider l’équipe à prendre une décision, simplifiez-le.
+          </p>
+        </article>
+
+        <footer class="article-footer">
+          <a href="/about#blog">← Découvrir les autres articles</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

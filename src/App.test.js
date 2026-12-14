@@ -31,6 +31,16 @@ test('renders direct project and contact links on the home page', () => {
   );
 });
 
+test('renders the floating navigation with the current page marked active', () => {
+  localStorage.setItem('lang', 'en');
+  window.history.pushState({}, '', '/about');
+  render(<App />);
+
+  const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+  expect(navigation).toHaveClass('site-menu');
+  expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+});
+
 test('shows the loading screen once per session and fades it out', () => {
   sessionStorage.clear();
   jest.useFakeTimers();
@@ -88,6 +98,33 @@ test('renders the profile photo, CV link, and contact methods', () => {
     'rel',
     'noopener noreferrer'
   );
+});
+
+test('shows contact and categorized skills in the About sidebar', () => {
+  localStorage.setItem('lang', 'en');
+  window.history.pushState({}, '', '/about');
+  render(<App />);
+
+  const sidebar = screen.getByRole('complementary', { name: 'Contact' });
+  expect(sidebar).toHaveClass('about-contacts');
+  expect(sidebar).toHaveTextContent('Programming languages');
+  expect(sidebar).toHaveTextContent('JavaScript');
+  expect(sidebar).toHaveTextContent('Currently exploring');
+});
+
+test('renders the sample blog posts after the About content', () => {
+  localStorage.setItem('lang', 'en');
+  window.history.pushState({}, '', '/about');
+  render(<App />);
+
+  const blog = screen.getByRole('region', { name: 'Blog' });
+  expect(blog.querySelectorAll('.about-blog__entry')).toHaveLength(3);
+  expect(blog.querySelectorAll('.about-blog__entry-link')).toHaveLength(3);
+  expect(blog).toHaveTextContent('Sample');
+  expect(blog).toHaveTextContent('From user needs to UML modeling');
+  expect(
+    screen.getByRole('link', { name: 'From user needs to UML modeling' })
+  ).toHaveAttribute('href', '/static/blog/user-needs-and-uml.html');
 });
 
 test('renders the three offer services and shared projects', () => {

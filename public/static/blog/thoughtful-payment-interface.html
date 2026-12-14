@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Des principes concrets pour rendre un parcours de paiement plus compréhensible, prévisible et accessible.">
+    <meta name="theme-color" content="#081225">
+    <title>Concevoir une interface de paiement plus claire | NTEP</title>
+    <link rel="stylesheet" href="/static/blog/article.css">
+  </head>
+  <body>
+    <div class="article-shell">
+      <a class="article-back" href="/about#blog">← Retour au blog</a>
+      <main class="article-card">
+        <header>
+          <p class="article-eyebrow">Exemple d’article · UI/UX</p>
+          <h1>Concevoir une interface de paiement plus claire</h1>
+          <p class="article-lead">
+            Un écran de paiement doit rassurer sans distraire. Une bonne interface
+            explique ce qui va se passer, confirme les actions et aide à corriger
+            les erreurs sans faire perdre le contexte.
+          </p>
+          <div class="article-meta" aria-label="Thèmes de l’article">
+            <span>UI/UX</span>
+            <span>Figma</span>
+            <span>Tests fonctionnels</span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <h2>Rendre le parcours prévisible</h2>
+          <p>
+            Une séquence courte en étapes visibles aide l’utilisateur à comprendre
+            où il se trouve : préparer le paiement, vérifier le récapitulatif,
+            puis confirmer. Le montant, le destinataire et les frais éventuels
+            doivent rester faciles à retrouver.
+          </p>
+          <div class="article-flow" aria-label="Étapes d’un parcours de paiement">
+            <div>1. Préparer</div>
+            <div>2. Vérifier</div>
+            <div>3. Confirmer</div>
+          </div>
+
+          <h2>Soigner les états de l’interface</h2>
+          <p>
+            Un bouton désactivé sans explication laisse l’utilisateur deviner.
+            Un message utile indique ce qui manque et comment le corriger. Après
+            une action, l’interface doit également montrer clairement si elle est
+            en cours, réussie ou échouée.
+          </p>
+          <ul>
+            <li><strong>En attente :</strong> expliquer que la vérification est en cours.</li>
+            <li><strong>Réussite :</strong> confirmer le résultat et fournir une référence.</li>
+            <li><strong>Erreur :</strong> décrire le problème et proposer une prochaine étape.</li>
+          </ul>
+          <div class="article-callout">
+            Un bon message d’erreur ne blâme pas la personne. Il décrit la situation
+            et indique une action possible.
+          </div>
+
+          <h2>Tester les détails qui comptent</h2>
+          <p>
+            Parcourez le flux avec une connexion lente, un champ incomplet, une
+            erreur de validation et une confirmation réussie. Vérifiez aussi
+            l’utilisation au clavier, le contraste des textes et la lisibilité sur
+            un petit écran.
+          </p>
+          <p>
+            Ces vérifications simples révèlent souvent les frictions les plus
+            importantes avant la mise en ligne.
+          </p>
+        </article>
+
+        <footer class="article-footer">
+          <a href="/about#blog">← Découvrir les autres articles</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,5 +1,8 @@
 import '../style/about.css';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useState } from 'react';
+import BLOG_POSTS from '../data/blogPosts';
+
 
 const ABOUT_CONTENT = {
     photo: '/emmanuel.jpg',
@@ -64,7 +67,54 @@ const ABOUT_CONTENT = {
             external: false,
         },
     ],
+    skills: [
+        {
+            labelKey: 'about.skills.languages',
+            items: ['about.skill.javascript', 'about.skill.php', 'about.skill.java'],
+        },
+        {
+            labelKey: 'about.skills.frameworks',
+            items: [
+                'about.skill.react',
+                'about.skill.node',
+                'about.skill.spring',
+                'about.skill.laravel',
+                'about.skill.tailwind',
+            ],
+        },
+        {
+            labelKey: 'about.skills.databases',
+            items: ['about.skill.sql', 'about.skill.mongodb'],
+        },
+        {
+            labelKey: 'about.skills.tools',
+            items: [
+                'about.skill.docker',
+                'about.skill.figma',
+                'about.skill.poweramc',
+                'about.skill.postman',
+                'about.skill.vercel',
+                'about.skill.wordpress',
+                'about.skill.elementor',
+                'about.skill.hostinger',
+            ],
+        },
+        {
+            labelKey: 'about.skills.methods',
+            items: [
+                'about.skill.requirements',
+                'about.skill.uml',
+                'about.skill.uiux',
+                'about.skill.testing',
+            ],
+        },
+        {
+            labelKey: 'about.skills.learning',
+            items: ['about.skill.go', 'about.skill.cpp', 'about.skill.postgresql', 'about.skill.oracle'],
+        },
+    ],
 };
+
 
 function ContactIcon({ name }) {
     const iconPaths = {
@@ -114,7 +164,11 @@ function ContactIcon({ name }) {
 }
 
 function About() {
+    const [showMore, setShowMore] = useState(false);
     const { t, language } = useLanguage();
+    const paragraphs = t('about.biography', { returnObjects: true });
+    const visibleParagraphs = showMore ? paragraphs : paragraphs.slice(0, 3);
+
     const whatsappHref = `https://wa.me/237658476252?text=${encodeURIComponent(
         language === 'fr'
             ? 'Bonjour Emmanuel, j’aimerais discuter de mon projet.'
@@ -163,19 +217,31 @@ function About() {
                     data-reveal
                 >
                     <h1 id="about-profile-heading">{t('about.profileHeading')}</h1>
-                    <div>
-                    {t('about.biography', { returnObjects: true }).map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                    ))}
-                    </div>
-                </section>
 
-                <section
-                    className="about-contacts"
-                    id="contacts"
-                    aria-labelledby="about-contacts-heading"
-                    data-reveal
-                >
+                    <div>
+                        {visibleParagraphs.map((paragraph, index) => (
+                            <p key={index}>{paragraph}</p>
+                        ))}
+                    </div>
+
+                    <button
+                        type="button"
+                        className="about-profile__toggle"
+                        onClick={() => setShowMore(!showMore)}
+                        aria-expanded={showMore}
+                    >
+                        {showMore ? 'Voir moins ↑' : 'Voir plus ↓'}
+                    </button>
+                </section>
+            </div>
+
+            <aside
+                className="about-contacts"
+                id="contacts"
+                aria-labelledby="about-contacts-heading"
+                data-reveal
+            >
+                <section aria-labelledby="about-contacts-heading">
                     <h2 id="about-contacts-heading">{t('about.contactsHeading')}</h2>
                     <p>{t('about.invitation')}</p>
                     <ul className="about-contact-list">
@@ -194,7 +260,77 @@ function About() {
                         ))}
                     </ul>
                 </section>
-            </div>
+                <section className="about-skills" aria-labelledby="about-skills-heading">
+                    <h2 id="about-skills-heading">{t('about.skillsHeading')}</h2>
+                    {ABOUT_CONTENT.skills.map(({ labelKey, items }) => (
+                        <div className="about-skills__group" key={labelKey}>
+                            <h3>{t(labelKey)}</h3>
+                            <ul className="about-skills__list">
+                                {items.map((itemKey) => (
+                                    <li key={itemKey}>{t(itemKey)}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </section>
+            </aside>
+
+            <section className="about-blog" id="blog" aria-labelledby="about-blog-heading">
+                <header className="about-blog__header">
+                    <h2 id="about-blog-heading">Blog</h2>
+                    <p>
+                        {language === 'fr'
+                            ? 'Articles et réflexions autour du développement, du design et des projets.'
+                            : 'Articles and thoughts on development, design, and building projects.'}
+                    </p>
+                </header>
+                <div className="about-blog__list">
+                    {BLOG_POSTS.map((post) => {
+                        const title = post.title[language];
+
+                        return (
+                            <article
+                                className="about-blog__entry"
+                                key={post.id}
+                                aria-labelledby={`blog-title-${post.id}`}
+                            >
+                                <a
+                                    className="about-blog__entry-link"
+                                    href={post.url}
+                                    aria-labelledby={`blog-title-${post.id}`}
+                                >
+                                    <div className="about-blog__thumbnail">
+                                        <img
+                                            src={post.thumbnail}
+                                            alt={post.thumbnailAlt[language]}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </div>
+                                    <div className="about-blog__content">
+                                        <span className="about-blog__sample">
+                                            {language === 'fr' ? 'Exemple' : 'Sample'}
+                                        </span>
+                                        <h3 id={`blog-title-${post.id}`}>
+                                            {title}
+                                            <span aria-hidden="true">↗</span>
+                                        </h3>
+                                        <p>{post.summary[language]}</p>
+                                        <ul
+                                            className="about-blog__tags"
+                                            aria-label={language === 'fr' ? 'Sujets' : 'Topics'}
+                                        >
+                                            {post.tags.map((tag) => (
+                                                <li key={tag}>{tag}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </a>
+                            </article>
+                        );
+                    })}
+                </div>
+            </section>
         </main>
     );
 }
