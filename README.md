@@ -1,3 +1,33 @@
+# Projet : portfolio de NGOMPE Emmanuel (ingenieur logogiciel IGL3)
+
+## Stack
+- React + Vite, React Router, CSS pur (un fichier .css par composant)
+- Pas de Tailwind, pas de bibliothèque UI
+
+## Structure
+- Composants : src/component/ (accueil.jsx, about.jsx, menu.jsx, offres.jsx, project.jsx)
+- Styles : src/style/ (même nom que le composant)
+- Routes : src/routes/routes.jsx
+- Maquettes de référence : dossier /Maquettes (Home, About, Offers, project, Menu, Loading)
+
+## Design
+- Variables CSS globales dans src/style/global.css
+- Couleurs : bleu profond #00457c, blanc cassé #fdfdff, ardoise #3e4b5e, gris #878e98, gris clair #aeb5bc, fond sombre #030712, bleu d'accent #0a78d1 (à ajuster d'après Figma)
+- Typographie : Outfit (texte) et Space Grotesk (menu, boutons), graisses Light/Regular, jamais Bold
+- Gros titres 48-72px, beaucoup d'espace blanc
+
+## Règles
+- Textes en anglais, site responsive (mobile d'abord)
+- HTML sémantique, attributs alt, aria-label sur les boutons-icônes
+- Animations légères, respecter prefers-reduced-motion
+
+## Contacts
+- WhatsApp : https://wa.me/237658476252?text=Bonjour%20Emmanuel
+- Instagram : https://www.instagram.com/godsonfdd/
+- GitHub : https://github.com/emmanuelngompe
+- LinkedIn : https://www.linkedin.com/in/emmanuel-ngompe/
+- Objectif : trouver des clients, présenter mes projets, être contacté facilement
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -38,33 +68,3 @@ If you aren't satisfied with the build tool and configuration choices, you can `
 Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
